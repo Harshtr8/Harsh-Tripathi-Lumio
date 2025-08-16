@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meeting Notes Summarizer</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header>
+      <h1>Meeting Notes Summarizer</h1>
+      <p class="sub">Upload transcript → Prompt → Generate → Edit → Share via email.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1) Upload Transcript (.txt)</h2>
+        <input type="file" id="fileInput" accept=".txt" />
+        <textarea id="rawText" placeholder="Or paste transcript here..." rows="8"></textarea>
+      </section>
+
+      <section class="card">
+        <h2>2) Instruction / Prompt</h2>
+        <textarea id="prompt" rows="4" placeholder="e.g., Summarize in bullet points for executives. Highlight action items with owners and deadlines."></textarea>
+        <button id="summarizeBtn">Generate Summary</button>
+        <div id="loading" class="hidden">Generating...</div>
+      </section>
+
+      <section class="card">
+        <h2>3) Editable Summary</h2>
+        <textarea id="summary" rows="14" placeholder="Summary will appear here. You can edit before sending."></textarea>
+      </section>
+
+      <section class="card">
+        <h2>4) Share via Email</h2>
+        <input id="emails" type="text" placeholder="Recipients (comma-separated)" />
+        <input id="subject" type="text" placeholder="Email subject" value="Meeting Summary" />
+        <button id="sendBtn">Send Email</button>
+        <div id="sendStatus"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Built with ❤️ by Harsh Tripathi</small>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
